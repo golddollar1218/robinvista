@@ -2,7 +2,7 @@
 //  CONFIG — token / chart only (links live in HTML)
 // ─────────────────────────────────────────────
 const CONFIG = {
-  tokenAddress: "0xcomingsoon",
+  tokenAddress: "0xc39da668E9c8747B71F0380f3dec558edDcAfD59",
 
   // Optional: DexScreener pair address (overrides tokenAddress for chart)
   dexScreenerPair: "",
@@ -113,6 +113,10 @@ function initReveals() {
   const nodes = document.querySelectorAll(".reveal");
   if (!nodes.length) return;
 
+  document.querySelectorAll(".steps .step").forEach((el, i) => {
+    el.style.transitionDelay = `${i * 0.1}s`;
+  });
+
   if (!("IntersectionObserver" in window)) {
     nodes.forEach((el) => el.classList.add("in"));
     return;
@@ -127,10 +131,33 @@ function initReveals() {
         }
       });
     },
-    { threshold: 0.16, rootMargin: "0px 0px -40px 0px" }
+    { threshold: 0.14, rootMargin: "0px 0px -36px 0px" }
   );
 
   nodes.forEach((el) => io.observe(el));
+}
+
+function initCandles() {
+  const host = document.getElementById("hero-candles");
+  if (!host) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  for (let i = 0; i < 14; i++) {
+    const c = document.createElement("div");
+    const red = Math.random() < 0.22;
+    c.className = "candle" + (red ? " red" : "");
+    const bodyH = 18 + Math.random() * 38;
+    const wickH = 6 + Math.random() * 16;
+    c.innerHTML =
+      `<div class="wick" style="height:${wickH}px"></div>` +
+      `<div class="body" style="height:${bodyH}px"></div>` +
+      `<div class="wick" style="height:${wickH * 0.6}px"></div>`;
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.animationDuration = 11 + Math.random() * 14 + "s";
+    c.style.animationDelay = -Math.random() * 20 + "s";
+    c.style.opacity = String(0.25 + Math.random() * 0.45);
+    host.appendChild(c);
+  }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -138,4 +165,5 @@ document.addEventListener("DOMContentLoaded", () => {
   initChart();
   initNav();
   initReveals();
+  initCandles();
 });
